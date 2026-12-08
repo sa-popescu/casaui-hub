@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.14.0 - 2026-12-08
+
+- Casa UI support access, allowed by the home: Casa UI support can ask for
+  access; an administrator allows it from Casa UI (Settings › Casa UI
+  account) for 1 hour, 24 hours or 3 days, or ends it at any time. The hub
+  makes a temporary Home Assistant administrator "Casa UI support" and
+  deletes it when the access ends. Support sessions through the relay are
+  accepted only while the access allowed in this home runs.
+- Everything support does is in a log the home's administrators read in Casa
+  UI: the request, who allowed it, each time support opened the home and from
+  where, each Home Assistant action it took, and the end.
+- The hub tells app.casaui.com its own version too.
+
+## 0.13.0 - 2026-12-08
+
+- Automatic rollback: after installing a Casa UI release the hub checks that
+  Casa UI loads (after the reload, or after Home Assistant's next restart).
+  If it does not, or Home Assistant stays down 15 minutes, the hub puts the
+  previous copy back, restarts Home Assistant, tells the admins and never
+  installs that version again on this home.
+- The hub tells app.casaui.com which version runs and whether it started or
+  was rolled back. Releases now come on two channels: the owner's home gets
+  them first (beta); other homes get a release once it ran fine there for 3
+  days (stable).
+- Ready for a second signing key: the hub sends app.casaui.com the public
+  keys it trusts, and accepts licenses and releases signed by any of them.
+  It carries the second key (kept offline by the owner) next to the first.
+
 ## 0.12.0 - 2026-12-08
 
 - Anyone can install the hub: it is published as prebuilt images

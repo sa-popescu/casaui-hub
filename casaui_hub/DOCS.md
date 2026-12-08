@@ -102,13 +102,30 @@ the next update. Then Casa UI is asked to bring it into use: most releases
 only reload Casa UI; when one needs Home Assistant to restart, the hub does
 not restart it, it tells the admins.
 
+Homes get releases on one of two channels. The product owner's homes are on
+**beta** and get each release as soon as it is published; every other home
+is on **stable** and gets a release only after it ran fine on a beta home for
+3 days and no home rolled it back.
+
+**Automatic rollback.** After an install the hub watches the new release
+start: 90 seconds after the reload (or after Home Assistant's next restart,
+for a release that needs one) it asks Home Assistant for the state of Casa
+UI's integration. Loaded means the release is verified, and the hub says so
+to app.casaui.com with its next look. When Casa UI failed to load (a setup
+error, or still retrying after 10 minutes), or Home Assistant has not come
+back 15 minutes after going down, the hub puts `.casaui_hub/previous` back
+(the failed copy is kept as `.casaui_hub/failed`), restarts Home Assistant
+(when it is up), tells the admins, never installs that version again on this
+home, and reports the rollback to app.casaui.com, which then keeps that
+release off the stable channel. The watch carries on across a hub restart.
+
 The checks every 30 minutes install nothing between 22:00 and 08:00 (Home
 Assistant's time zone). Restarting the hub checks again about 90 seconds
 later and installs a waiting release at once, at any hour, and so does an
 administrator's "Install now" on the update card in Casa UI's Settings.
 
 What the hub knows about the update (installed and latest version, waiting
-for 08:00, installing, last error) is shown by Casa UI as the update entity
+for 08:00, installing, verified or rolled back, last error) is shown by Casa UI as the update entity
 `update.casa_ui`, in Casa UI's Settings and in Home Assistant's own update
 list. The hub sends it as the event `casaui_hub_updates` and keeps it in
 `.casaui_hub/updates.json` in the configuration folder; "Install now" fires
