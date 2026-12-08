@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.15.0 - 2026-12-08
+
+- The Casa UI console sees how the home is doing, never its data: Home
+  Assistant's version and whether it runs, the operating system and board,
+  disk, CPU and memory use, the relay round trip, how often the connection
+  dropped, and the internet speed. Sent every 15 minutes while the home is
+  linked, and when the console asks.
+- Internet speed is measured against app.casaui.com twice a day (a few
+  megabytes each way), or when the console asks.
+
 ## 0.14.0 - 2026-12-08
 
 - Casa UI support access, allowed by the home: Casa UI support can ask for

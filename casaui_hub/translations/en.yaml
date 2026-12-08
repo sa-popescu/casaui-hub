@@ -11,6 +11,9 @@ configuration:
   cloud:
     name: Casa UI account
     description: Open the home from anywhere at app.casaui.com once an administrator links it. Nothing is sent before.
+  health_reports:
+    name: Health reports to Casa UI support
+    description: Every 15 minutes, while the home is linked, the hub tells app.casaui.com how the machine and the connection are doing (Home Assistant version, disk, CPU, memory, connection, internet speed). Never anything from the home's data.
   cloud_url:
     name: Account service address
     description: Only for tests; leave empty.
