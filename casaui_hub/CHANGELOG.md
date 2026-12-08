@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.1 - 2026-12-08
+
+- The health report no longer asks the Supervisor for CPU and memory, which
+  an app may not read: each refusal was a warning in the Supervisor's log.
+
 ## 0.15.0 - 2026-12-08
 
 - The Casa UI console sees how the home is doing, never its data: Home

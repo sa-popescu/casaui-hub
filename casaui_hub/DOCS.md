@@ -69,7 +69,7 @@ host port on the Network tab and open `http://<Home Assistant IP>:<port>`.
 - `health_reports`: while the home is linked, tell Casa UI support at
   app.casaui.com how the home is doing, every 15 minutes (on by default):
   Home Assistant's version and whether it runs, the operating system and
-  board, disk, CPU and memory use, the relay round trip, how often the
+  board, disk use, the relay round trip, how often the
   connection dropped, and the internet speed (measured against
   app.casaui.com twice a day, a few megabytes each way). Never anything from
   the home's data. Turned off, the console only sees whether the home is
