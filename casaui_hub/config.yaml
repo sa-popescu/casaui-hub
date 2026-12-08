@@ -1,0 +1,65 @@
+# Casa UI Hub: an app (add-on) that keeps Casa UI working while Home
+# Assistant restarts or updates. See DOCS.md.
+name: Casa UI Hub
+version: "0.12.0"
+slug: casaui_hub
+description: Keeps Casa UI open and the lights and switches working while Home Assistant restarts or updates.
+url: https://github.com/sa-popescu/casaui-hub
+arch:
+  - aarch64
+  - amd64
+# Starts before Home Assistant, so Casa UI is answered from the first second.
+startup: services
+boot: auto
+init: false
+# Its page in Home Assistant (Open web UI): links the home to a Casa UI
+# account, also on a new home where Casa UI is not installed yet.
+ingress: true
+ingress_port: 8098
+panel_icon: mdi:home-plus
+panel_title: Casa UI Hub
+# Follows Home Assistant's states and start/stop through the Supervisor.
+homeassistant_api: true
+# Finds the MQTT broker and Home Assistant's port.
+hassio_api: true
+services:
+  - mqtt:want
+# Home Assistant's auth store, to check and renew sessions while Home
+# Assistant is down, and custom_components/casaui, where the hub installs
+# Casa UI releases from app.casaui.com (see DOCS.md, Casa UI updates).
+map:
+  - type: homeassistant_config
+    read_only: false
+# Off by default. Point a Cloudflare tunnel (or a reverse proxy) at the app's
+# hostname instead; turn this on only to reach the hub on the home network.
+ports:
+  8099/tcp: null
+  # WebRTC for the cameras while Home Assistant is down (home network only;
+  # elsewhere the cameras play over the websocket).
+  8556/tcp: 8556
+  8556/udp: 8556
+ports_description:
+  8099/tcp: Casa UI through the hub, on the home network (optional)
+  8556/tcp: Live cameras during a restart (WebRTC)
+  8556/udp: Live cameras during a restart (WebRTC)
+options:
+  discovery_prefix: homeassistant
+  local_automations: true
+  cameras: true
+  # The Casa UI account (app.casaui.com): opening the home from anywhere
+  # through an end-to-end encrypted relay, once the home is linked.
+  cloud: true
+  log_level: info
+schema:
+  discovery_prefix: str
+  local_automations: bool
+  cameras: bool
+  cloud: bool
+  cloud_url: url?
+  log_level: list(debug|info|warning|error)
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_username: str?
+  mqtt_password: password?
+# Prebuilt for each architecture (scripts/publish-hub.sh in the private repository).
+image: ghcr.io/sa-popescu/casaui-hub-{arch}

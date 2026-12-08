@@ -1,0 +1,14 @@
+Casa UI Hub - Proprietary Licence
+
+Copyright (c) 2026 Andrei Popescu. All rights reserved.
+
+This repository and the container images it refers to
+(ghcr.io/sa-popescu/casaui-hub-*) are published so that Home Assistant can
+install Casa UI Hub. You may install and run them on your own Home Assistant
+to use Casa UI under its terms (https://casaui.com). No other licence is
+granted: without prior written permission you may not copy, modify,
+redistribute, sell, or reverse engineer them, except where the law allows it
+regardless of this licence.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, TO THE
+EXTENT PERMITTED BY LAW.

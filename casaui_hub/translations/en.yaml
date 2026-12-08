@@ -1,0 +1,31 @@
+configuration:
+  discovery_prefix:
+    name: MQTT discovery prefix
+    description: The prefix Home Assistant's MQTT integration uses (homeassistant unless you changed it).
+  local_automations:
+    name: Run automations during a restart
+    description: Run Home Assistant's automations that the hub can carry out (motion lights, buttons) while Home Assistant is down.
+  cameras:
+    name: Live cameras during a restart
+    description: Play the cameras of go2rtc.yaml (WebRTC Camera) with the hub's own go2rtc while Home Assistant is down.
+  cloud:
+    name: Casa UI account
+    description: Open the home from anywhere at app.casaui.com once an administrator links it. Nothing is sent before.
+  cloud_url:
+    name: Account service address
+    description: Only for tests; leave empty.
+  log_level:
+    name: Log level
+  mqtt_host:
+    name: MQTT broker
+    description: Leave empty to use the broker the Supervisor offers (Mosquitto).
+  mqtt_port:
+    name: MQTT port
+  mqtt_username:
+    name: MQTT user
+  mqtt_password:
+    name: MQTT password
+network:
+  8099/tcp: Casa UI through the hub, on the home network (optional)
+  8556/tcp: Live cameras during a restart (WebRTC)
+  8556/udp: Live cameras during a restart (WebRTC)

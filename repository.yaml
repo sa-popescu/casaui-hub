@@ -1,0 +1,4 @@
+# Casa UI's app (add-on) repository for Home Assistant: only Casa UI Hub.
+name: Casa UI
+url: https://casaui.com
+maintainer: Casa UI <contact@casaui.com>
