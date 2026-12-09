@@ -107,8 +107,12 @@ against the signed SHA-256, unpacks it next to the installed
 copy, checked again (Casa UI's manifest, the release's version), and swapped
 in. The copy it replaces stays as `.casaui_hub/previous` (in the configuration folder, never in custom_components) until
 the next update. Then Casa UI is asked to bring it into use: most releases
-only reload Casa UI; when one needs Home Assistant to restart, the hub does
-not restart it, it tells the admins.
+only reload Casa UI; when one needs Home Assistant to restart, the hub
+restarts it itself: at once after an administrator's "Install now",
+otherwise within a minute or so, never between 22:00 and 08:00, and after
+waiting up to 20 minutes while someone watches a camera. The app, the
+lights and the cameras keep working through the restart, and open Casa UI
+pages reload onto the new release by themselves.
 
 Homes get releases on one of two channels. The product owner's homes are on
 **beta** and get each release as soon as it is published; every other home

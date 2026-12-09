@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.16.0 - 2026-12-09
+
+- A Casa UI release that needs Home Assistant to restart no longer waits for
+  someone to restart it: the hub restarts Home Assistant itself, at once
+  after an administrator's "Install now", otherwise at its next look (within
+  a minute), never between 22:00 and 08:00, and after waiting up to 20
+  minutes while someone watches a camera. The admins no longer get a
+  "restart needed" notice.
+
+## 0.15.4 - 2026-12-09
+
+- Live cameras during a Home Assistant restart also work with WebRTC Camera
+  3.7.0, which signs the camera socket together with its stream
+  (`/api/webrtc/ws?url=bebe`). The stream cannot be changed after signing.
+
 ## 0.15.3 - 2026-12-09
 
 - Tapping the notice that Casa UI support asks for access opens Settings ›
