@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.2 - 2026-12-09
+
+- When Casa UI support asks for access, the home's administrators get the
+  notice on their phones again: Home Assistant refused it (wrong importance
+  level), so it was only visible in Casa UI's settings.
+
 ## 0.15.1 - 2026-12-08
 
 - The health report no longer asks the Supervisor for CPU and memory, which
