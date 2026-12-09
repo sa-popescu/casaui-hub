@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.3 - 2026-12-09
+
+- Tapping the notice that Casa UI support asks for access opens Settings ›
+  Casa UI account, where the request is answered (with Casa UI 1.112.0 or
+  newer; before that it opens Settings).
+
 ## 0.15.2 - 2026-12-09
 
 - When Casa UI support asks for access, the home's administrators get the
