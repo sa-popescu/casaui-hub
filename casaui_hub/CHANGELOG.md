@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.4 - 2026-12-10
+
+- A restart the hub asks for is not asked for a second time when the
+  Supervisor answers 502 because Home Assistant was already going down (seen
+  on the first automatic restart, into Casa UI 1.121.0).
+
 ## 0.16.3 - 2026-12-10
 
 - The update status tells Casa UI that the hub restarts Home Assistant by
