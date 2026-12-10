@@ -1,7 +1,7 @@
 # Casa UI Hub: an app (add-on) that keeps Casa UI working while Home
 # Assistant restarts or updates. See DOCS.md.
 name: Casa UI Hub
-version: "0.16.0"
+version: "0.16.3"
 slug: casaui_hub
 description: Keeps Casa UI open and the lights and switches working while Home Assistant restarts or updates.
 url: https://github.com/sa-popescu/casaui-hub

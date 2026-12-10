@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.16.3 - 2026-12-10
+
+- The update status tells Casa UI that the hub restarts Home Assistant by
+  itself, so Casa UI's update card shows a restart button only while the
+  hub really owes one (Casa UI 1.121.0).
+
+## 0.16.2 - 2026-12-09
+
+- While Home Assistant restarts the hub also answers Casa UI's own camera
+  socket (`/api/casaui/camera/ws`, Casa UI 1.118.0) from its go2rtc, as it
+  does WebRTC Camera's; a viewer on it counts as watching a camera.
+
+## 0.16.1 - 2026-12-09
+
+- The hub gives the camera back to Home Assistant within 20 seconds after
+  Home Assistant returns, even while a screen still watches through the
+  hub (it reconnects to Home Assistant by itself). Before, it kept the
+  camera for up to an hour, and a Tapo camera then gave Home Assistant no
+  picture, so every other screen stayed on "Connecting".
+
 ## 0.16.0 - 2026-12-09
 
 - A Casa UI release that needs Home Assistant to restart no longer waits for
