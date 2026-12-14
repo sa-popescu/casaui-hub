@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.16.6 - 2026-12-14
+
+- An add-on's web interface can be opened through app.casaui.com: the hub
+  passes the add-on's session on to Home Assistant, for the add-on's own
+  address only, and never in a Casa UI support visit.
+
+## 0.16.5 - 2026-12-14
+
+- The hub keeps one copy of each camera player file, the newest, whatever the
+  query it was asked with. Casa UI 1.124.1 asks for them with a query that
+  changes every hour, which would have left a new copy each hour.
+
 ## 0.16.4 - 2026-12-10
 
 - A restart the hub asks for is not asked for a second time when the
