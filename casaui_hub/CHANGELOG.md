@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.7 - 2026-12-15
+
+- The hub notices a link to app.casaui.com that the network dropped without
+  closing it: after two unanswered pings (about a minute and a half) it
+  connects again, instead of leaving the home unreachable for minutes.
+- Between attempts to reach app.casaui.com the hub waits at most a minute
+  instead of five, so a home is back soon after an outage, with a random
+  share of the pause so that homes do not all come back at once.
+
 ## 0.16.6 - 2026-12-14
 
 - An add-on's web interface can be opened through app.casaui.com: the hub
